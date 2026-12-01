@@ -1234,6 +1234,8 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
             <span>Total Geral de Aportes</span>
             <strong id="aportes-total-resumo">R$ 0,00</strong>
           </div>
+          <div class="cmp-sec-title" style="margin-top:22px">&#128203; Todos os aportes por categoria</div>
+          <div id="aportes-groups-list"></div>
         </div>
 
         <div class="cmp-card" id="s-aportes-card">
@@ -1267,11 +1269,6 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
             </div>
           </div>
           <button class="cmp-add-meta-btn" onclick="addAporte()">&#43; Adicionar Aporte</button>
-          <div id="aportes-groups-list" style="margin-top:14px"></div>
-          <div class="cmp-total-row" style="margin-top:12px">
-            <span>Total Geral de Aportes</span>
-            <strong id="aportes-total-geral">R$ 0,00</strong>
-          </div>
         </div>
 
         </div>
@@ -2317,7 +2314,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
     }
     function renderAportes() {
       var wrap = document.getElementById('aportes-groups-list');
-      var totalEl = document.getElementById('aportes-total-geral');
+      var totalEl = document.getElementById('aportes-total-resumo');
       if (!wrap || !totalEl) return;
       if (!aportesCache.length) {
         wrap.innerHTML = '<p class="cmp-hint" style="text-align:left;margin-bottom:0">Nenhum aporte registrado ainda.</p>';
