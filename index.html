@@ -319,6 +319,12 @@
     .cmp-reset-btn { width:100%; padding:11px; background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:9px; font-size:12px; font-weight:700; cursor:pointer; text-transform:uppercase; letter-spacing:.4px; }
     .cmp-reset-btn:hover { border-color:var(--bear); color:var(--bear); }
     /* META E LIMITE DO DIA */
+    .mkt-toggle { display:flex; gap:8px; margin-bottom:14px; }
+    .mkt-btn { flex:1; padding:12px 10px; border-radius:10px; border:1px solid var(--border); background:var(--surface2); color:var(--muted); font-size:13px; font-weight:800; cursor:pointer; transition:all .15s; }
+    .mkt-btn:hover { border-color:var(--blue); color:var(--blue); }
+    .mkt-btn.active { border-color:var(--blue); color:var(--blue); background:var(--blue-dim); }
+    .risk-sec[data-mkt="win"] .mkt-fx { display:none; }
+    .risk-sec[data-mkt="fx"] .mkt-win { display:none; }
     .cmp-sim-tag { color:#ffb300; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; margin-bottom:12px; }
     .cmp-real-tag { color:var(--bull); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; margin-bottom:12px; }
     .cmp-meta-inputs-row { display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
@@ -824,9 +830,13 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           <button class="risk-subtab" data-sec="aportes" onclick="switchRiskSub('aportes')">&#128181; Aportes de Capital</button>
         </div>
 
-        <div class="risk-sec active" id="risk-sec-conta">
+        <div class="risk-sec active" id="risk-sec-conta" data-mkt="win">
+          <div class="mkt-toggle">
+            <button type="button" class="mkt-btn active" data-mkt="win" onclick="switchMkt('conta','win')">&#128200; Mini &#205;ndice (R$)</button>
+            <button type="button" class="mkt-btn" data-mkt="fx" onclick="switchMkt('conta','fx')">&#128177; Forex (US$)</button>
+          </div>
 
-        <div class="cmp-card" style="margin-top:0">
+        <div class="cmp-card mkt-win" style="margin-top:0">
           <div class="cmp-real-tag">&#128200; Opera&#231;&#245;es no Mini &#205;ndice &#8212; Real (R$)</div>
           <div class="cmp-sec-title">&#127919; Meta e Limite do Dia</div>
           <div class="cmp-meta-inputs-row">
@@ -878,7 +888,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           <button class="cmp-reset-btn" onclick="resetCmpMeta('ops')">&#8635; Reiniciar dia</button>
         </div>
 
-        <div class="cmp-card">
+        <div class="cmp-card mkt-win">
           <div class="cmp-sec-title">&#128197; Resultado di&#225;rio &#8212; Mini &#205;ndice (R$)</div>
           <div class="rd-selectors">
             <div class="rd-sel-field">
@@ -909,7 +919,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           </div>
         </div>
 
-        <div class="cmp-card" style="margin-top:6px">
+        <div class="cmp-card mkt-fx" style="margin-top:6px">
           <div class="cmp-real-tag">&#128177; Opera&#231;&#245;es no Forex &#8212; D&#243;lar (US$)</div>
           <div class="cmp-sec-title">&#127919; Meta e Limite do Dia</div>
           <div class="cmp-meta-inputs-row">
@@ -961,7 +971,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           <button class="cmp-reset-btn" onclick="resetCmpMeta('fx')">&#8635; Reiniciar dia</button>
         </div>
 
-        <div class="cmp-card">
+        <div class="cmp-card mkt-fx">
           <div class="cmp-sec-title">&#128197; Resultado di&#225;rio &#8212; Forex (US$)</div>
           <div class="rd-selectors">
             <div class="rd-sel-field">
@@ -994,10 +1004,14 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
 
         </div>
 
-        <div class="risk-sec" id="risk-sec-sim">
+        <div class="risk-sec" id="risk-sec-sim" data-mkt="win">
+          <div class="mkt-toggle">
+            <button type="button" class="mkt-btn active" data-mkt="win" onclick="switchMkt('sim','win')">&#128200; Mini &#205;ndice (R$)</button>
+            <button type="button" class="mkt-btn" data-mkt="fx" onclick="switchMkt('sim','fx')">&#128177; Forex (US$)</button>
+          </div>
 
 
-        <div class="cmp-card" style="margin-top:0">
+        <div class="cmp-card mkt-win" style="margin-top:0">
           <div class="cmp-sim-tag">&#129514; Simula&#231;&#227;o &#8212; Opera&#231;&#245;es no Mini &#205;ndice (R$)</div>
           <div class="cmp-sec-title">&#127919; Meta e Limite do Dia</div>
           <div class="cmp-meta-inputs-row">
@@ -1049,7 +1063,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           <button class="cmp-reset-btn" onclick="resetCmpMeta('sops')">&#8635; Reiniciar dia</button>
         </div>
 
-        <div class="cmp-card">
+        <div class="cmp-card mkt-win">
           <div class="cmp-sec-title">&#128197; Resultado di&#225;rio (simula&#231;&#227;o) &#8212; Mini &#205;ndice (R$)</div>
           <div class="rd-selectors">
             <div class="rd-sel-field">
@@ -1080,7 +1094,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           </div>
         </div>
 
-        <div class="cmp-card" style="margin-top:6px">
+        <div class="cmp-card mkt-fx" style="margin-top:6px">
           <div class="cmp-sim-tag">&#129514; Simula&#231;&#227;o &#8212; Opera&#231;&#245;es no Forex (US$)</div>
           <div class="cmp-sec-title">&#127919; Meta e Limite do Dia</div>
           <div class="cmp-meta-inputs-row">
@@ -1132,7 +1146,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           <button class="cmp-reset-btn" onclick="resetCmpMeta('sfx')">&#8635; Reiniciar dia</button>
         </div>
 
-        <div class="cmp-card">
+        <div class="cmp-card mkt-fx">
           <div class="cmp-sec-title">&#128197; Resultado di&#225;rio (simula&#231;&#227;o) &#8212; Forex (US$)</div>
           <div class="rd-selectors">
             <div class="rd-sel-field">
@@ -2440,6 +2454,12 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
 
     /* TABS */
     var riskSub = 'conta';
+    function switchMkt(sec, mkt) {
+      var el = document.getElementById('risk-sec-' + sec);
+      if (!el) return;
+      el.dataset.mkt = mkt;
+      el.querySelectorAll('.mkt-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.mkt === mkt); });
+    }
     function switchRiskSub(sec) {
       riskSub = sec;
       document.querySelectorAll('.risk-sec').forEach(function(el) { el.classList.toggle('active', el.id === 'risk-sec-' + sec); });
