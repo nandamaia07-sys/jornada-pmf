@@ -1222,6 +1222,20 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
 
         <div class="risk-sec" id="risk-sec-aportes">
 
+        <div class="mkt-toggle">
+          <button type="button" class="mkt-btn active" data-view="lancar" onclick="switchAportesView('lancar')">&#10133; Lan&#231;ar aportes</button>
+          <button type="button" class="mkt-btn" data-view="total" onclick="switchAportesView('total')">&#128202; Ver total de aportes</button>
+        </div>
+
+        <div class="cmp-card" id="s-aportes-total-card" style="display:none">
+          <div class="cmp-sec-title">&#128202; Total de Aportes</div>
+          <div id="aportes-total-list"></div>
+          <div class="cmp-total-row" style="margin-top:12px">
+            <span>Total Geral de Aportes</span>
+            <strong id="aportes-total-resumo">R$ 0,00</strong>
+          </div>
+        </div>
+
         <div class="cmp-card" id="s-aportes-card">
           <div class="cmp-sec-title">&#128181; Aportes de Capital</div>
           <div class="cmp-meta-inputs-row">
@@ -2308,6 +2322,7 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
       if (!aportesCache.length) {
         wrap.innerHTML = '<p class="cmp-hint" style="text-align:left;margin-bottom:0">Nenhum aporte registrado ainda.</p>';
         totalEl.textContent = fmtBRL(0);
+        renderAportesTotal();
         return;
       }
       var groups = {};
@@ -2337,6 +2352,36 @@ create policy "acesso_publico_ganhos_forex" on ganhos_mensais_forex
           '<div class="aporte-group-total"><span>Subtotal</span><strong>' + fmtBRL(subtotal) + '</strong></div></div>';
       }).join('');
       totalEl.textContent = fmtBRL(totalGeral);
+      renderAportesTotal();
+    }
+    function switchAportesView(v) {
+      var sec = document.getElementById('risk-sec-aportes');
+      if (!sec) return;
+      sec.querySelectorAll('.mkt-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.view === v); });
+      document.getElementById('s-aportes-card').style.display = v === 'lancar' ? '' : 'none';
+      document.getElementById('s-aportes-total-card').style.display = v === 'total' ? '' : 'none';
+      if (v === 'total') renderAportesTotal();
+    }
+    function renderAportesTotal() {
+      var list = document.getElementById('aportes-total-list'), tot = document.getElementById('aportes-total-resumo');
+      if (!list || !tot) return;
+      var sums = {}, counts = {};
+      aportesCache.forEach(function(a) {
+        var cat = a.categoria || 'outros';
+        sums[cat] = (sums[cat] || 0) + (parseFloat(a.valor) || 0);
+        counts[cat] = (counts[cat] || 0) + 1;
+      });
+      var customKeys = aporteCatsCache.map(function(c) { return 'c_' + c.id; });
+      var cats = APORTE_CAT_ORDER.concat(customKeys).concat(Object.keys(sums).filter(function(c) { return APORTE_CAT_ORDER.indexOf(c) === -1 && customKeys.indexOf(c) === -1; }));
+      var total = 0;
+      cats.forEach(function(c) { total += sums[c] || 0; });
+      list.innerHTML = cats.map(function(c) {
+        var v = sums[c] || 0, n = counts[c] || 0;
+        var pct = total > 0 ? (v / total * 100) : 0;
+        return '<div class="cmp-total-row"><span>' + aporteCatLabel(c) + ' <small style="color:var(--muted)">(' + n + (n === 1 ? ' aporte' : ' aportes') + (total > 0 ? ' \u00b7 ' + pct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '') + ')</small></span>' +
+          '<strong class="' + (v > 0 ? 'pos' : '') + '">' + fmtBRL(v) + '</strong></div>';
+      }).join('');
+      tot.textContent = fmtBRL(total);
     }
     var aporteInfoDebounce = {};
     function updAporteInfo(id, val) {
